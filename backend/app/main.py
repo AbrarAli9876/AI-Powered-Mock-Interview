@@ -1,3 +1,4 @@
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -20,15 +21,26 @@ from app.api.coding_interview_routes import (
 )
 
 
+# =========================================================
+# FASTAPI APPLICATION
+# =========================================================
+
 app = FastAPI(
     title="AI Mock Interview API",
     version="1.0.0",
 )
 
 
+# =========================================================
+# CORS CONFIGURATION
+# =========================================================
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=[
+        "https://stride-mock.onrender.com",
+        "http://localhost:5173",
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -40,22 +52,16 @@ app.add_middleware(
 # =========================================================
 
 app.include_router(auth_router)
-
 app.include_router(topic_router)
-
 app.include_router(question_router)
-
 app.include_router(interview_router)
-
 app.include_router(interview_answer_router)
-
 app.include_router(admin_router)
-
 app.include_router(coding_question_router)
-
 app.include_router(code_execution_router)
-
 app.include_router(coding_interview_router)
+
+
 # =========================================================
 # ROOT
 # =========================================================
